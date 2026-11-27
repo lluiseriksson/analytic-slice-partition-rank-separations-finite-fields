@@ -1,0 +1,35 @@
+{
+  "rows": [
+    {
+      "basis_triples_checked": 27,
+      "identity_exact_over_Z": true,
+      "n": 3
+    },
+    {
+      "basis_triples_checked": 64,
+      "identity_exact_over_Z": true,
+      "n": 4
+    },
+    {
+      "basis_triples_checked": 125,
+      "identity_exact_over_Z": true,
+      "n": 5
+    },
+    {
+      "basis_triples_checked": 216,
+      "identity_exact_over_Z": true,
+      "n": 6
+    },
+    {
+      "basis_triples_checked": 343,
+      "identity_exact_over_Z": true,
+      "n": 7
+    },
+    {
+      "basis_triples_checked": 512,
+      "identity_exact_over_Z": true,
+      "n": 8
+    }
+  ],
+  "theorem_tag": "Theorem 1 (Universal Z-Identity for K_n^(3) n=3..8)"
+}

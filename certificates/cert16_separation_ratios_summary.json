@@ -1,0 +1,48 @@
+{
+  "entries": [
+    {
+      "bias": "23/128",
+      "regime": "ar < 3 = sr",
+      "sr": 3,
+      "tensor": "K_6^(3) over F_2"
+    },
+    {
+      "bias": "8821/531441",
+      "regime": "ar > 3 (char!=2 explosion)",
+      "sr_lb": 3,
+      "tensor": "K_6^(3) over F_3"
+    },
+    {
+      "bias": "11/32",
+      "gr": 2,
+      "regime": "ar < gr = 2 < sr = 3",
+      "sr": 3,
+      "tensor": "det_3 over F_2"
+    },
+    {
+      "bias": "29/128",
+      "gr": 3,
+      "regime": "ar < gr = 3 < sr = 4",
+      "sr": 4,
+      "tensor": "M_2 over F_2"
+    },
+    {
+      "bias": "29/512",
+      "regime": "PG(2,2) histogram {0:1,2:7,4:56,6:64}",
+      "tensor": "G_2 Fano in Lambda^3(F_2^7)"
+    },
+    {
+      "bias": "95/2048",
+      "regime": "histogram {0:1,4:63,6:64}",
+      "tensor": "Maximal rank-2-free in Lambda^3(F_2^7)"
+    },
+    {
+      "bias_formula": "1 - ((p-1)/p)(1-p^(-d))^2",
+      "pr": 1,
+      "regime": "ar < pr = 1 < sr = d",
+      "sr": "d",
+      "tensor": "T_d^(4) over F_p (all d>=2)"
+    }
+  ],
+  "theorem_tag": "Theorems 1-3 (Master Exact Bias & Rank Hierarchy Summary)"
+}

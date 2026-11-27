@@ -1,0 +1,45 @@
+{
+  "rows": [
+    {
+      "bias_exact": "11/32",
+      "formula_exact": "11/32",
+      "histogram": {
+        "0": 1,
+        "2": 7
+      },
+      "p": 2,
+      "strictly_below_gr_2": true
+    },
+    {
+      "bias_exact": "35/243",
+      "formula_exact": "35/243",
+      "histogram": {
+        "0": 1,
+        "2": 26
+      },
+      "p": 3,
+      "strictly_below_gr_2": true
+    },
+    {
+      "bias_exact": "149/3125",
+      "formula_exact": "149/3125",
+      "histogram": {
+        "0": 1,
+        "2": 124
+      },
+      "p": 5,
+      "strictly_below_gr_2": true
+    },
+    {
+      "bias_exact": "391/16807",
+      "formula_exact": "391/16807",
+      "histogram": {
+        "0": 1,
+        "2": 342
+      },
+      "p": 7,
+      "strictly_below_gr_2": true
+    }
+  ],
+  "theorem_tag": "Theorem 2 (det_3 Exact Universal Bias p=2,3,5,7)"
+}

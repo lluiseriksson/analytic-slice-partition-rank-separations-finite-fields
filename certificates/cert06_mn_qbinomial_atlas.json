@@ -1,0 +1,145 @@
+{
+  "rows": [
+    {
+      "bias_exact": "29/128",
+      "gr_exact": 3,
+      "n": 2,
+      "p": 2,
+      "strict_finite_field_deficit": true
+    },
+    {
+      "bias_exact": "139/2187",
+      "gr_exact": 3,
+      "n": 2,
+      "p": 3,
+      "strict_finite_field_deficit": true
+    },
+    {
+      "bias_exact": "941/78125",
+      "gr_exact": 3,
+      "n": 2,
+      "p": 5,
+      "strict_finite_field_deficit": true
+    },
+    {
+      "bias_exact": "3319/823543",
+      "gr_exact": 3,
+      "n": 2,
+      "p": 7,
+      "strict_finite_field_deficit": true
+    },
+    {
+      "bias_exact": "18371/19487171",
+      "gr_exact": 3,
+      "n": 2,
+      "p": 11,
+      "strict_finite_field_deficit": true
+    },
+    {
+      "bias_exact": "771/32768",
+      "gr_exact": 7,
+      "n": 3,
+      "p": 2,
+      "strict_finite_field_deficit": true
+    },
+    {
+      "bias_exact": "18383/14348907",
+      "gr_exact": 7,
+      "n": 3,
+      "p": 3,
+      "strict_finite_field_deficit": true
+    },
+    {
+      "bias_exact": "969309/30517578125",
+      "gr_exact": 7,
+      "n": 3,
+      "p": 5,
+      "strict_finite_field_deficit": true
+    },
+    {
+      "bias_exact": "13452571/4747561509943",
+      "gr_exact": 7,
+      "n": 3,
+      "p": 7,
+      "strict_finite_field_deficit": true
+    },
+    {
+      "bias_exact": "472302951/4177248169415651",
+      "gr_exact": 7,
+      "n": 3,
+      "p": 11,
+      "strict_finite_field_deficit": true
+    },
+    {
+      "bias_exact": "54589/67108864",
+      "gr_exact": 12,
+      "n": 4,
+      "p": 2,
+      "strict_finite_field_deficit": true
+    },
+    {
+      "bias_exact": "11722729/2541865828329",
+      "gr_exact": 12,
+      "n": 4,
+      "p": 3,
+      "strict_finite_field_deficit": true
+    },
+    {
+      "bias_exact": "10782304441/1490116119384765625",
+      "gr_exact": 12,
+      "n": 4,
+      "p": 5,
+      "strict_finite_field_deficit": true
+    },
+    {
+      "bias_exact": "1026150465649/9387480337647754305649",
+      "gr_exact": 12,
+      "n": 4,
+      "p": 7,
+      "strict_finite_field_deficit": true
+    },
+    {
+      "bias_exact": "496162532478361/1191817653772720942460132761",
+      "gr_exact": 12,
+      "n": 4,
+      "p": 11,
+      "strict_finite_field_deficit": true
+    },
+    {
+      "bias_exact": "10281027/1099511627776",
+      "gr_exact": 19,
+      "n": 5,
+      "p": 2,
+      "strict_finite_field_deficit": true
+    },
+    {
+      "bias_exact": "36735266525/12157665459056928801",
+      "gr_exact": 19,
+      "n": 5,
+      "p": 3,
+      "strict_finite_field_deficit": true
+    },
+    {
+      "bias_exact": "1278587473201809/9094947017729282379150390625",
+      "gr_exact": 19,
+      "n": 5,
+      "p": 5,
+      "strict_finite_field_deficit": true
+    },
+    {
+      "bias_exact": "1353509713952763037/6366805760909027985741435139224001",
+      "gr_exact": 19,
+      "n": 5,
+      "p": 7,
+      "strict_finite_field_deficit": true
+    },
+    {
+      "bias_exact": "16541554515437379395901/452592555681759518058893560348969204658401",
+      "gr_exact": 19,
+      "n": 5,
+      "p": 11,
+      "strict_finite_field_deficit": true
+    }
+  ],
+  "theorem_tag": "Theorem 2 (General M_n Exact q-Binomial Bias & Finite-Field Deficit)"
+}

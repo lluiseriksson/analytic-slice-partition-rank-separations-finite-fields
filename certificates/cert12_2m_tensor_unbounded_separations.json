@@ -1,0 +1,275 @@
+{
+  "rows": [
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "23/32",
+      "d": 2,
+      "m": 2,
+      "order_2m": 4,
+      "p": 2,
+      "pr_exact": 1,
+      "sr_exact": 2
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "287/512",
+      "d": 4,
+      "m": 2,
+      "order_2m": 4,
+      "p": 2,
+      "pr_exact": 1,
+      "sr_exact": 4
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "66047/131072",
+      "d": 8,
+      "m": 2,
+      "order_2m": 4,
+      "p": 2,
+      "pr_exact": 1,
+      "sr_exact": 8
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "115/243",
+      "d": 2,
+      "m": 2,
+      "order_2m": 4,
+      "p": 3,
+      "pr_exact": 1,
+      "sr_exact": 2
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "6883/19683",
+      "d": 4,
+      "m": 2,
+      "order_2m": 4,
+      "p": 3,
+      "pr_exact": 1,
+      "sr_exact": 4
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "43072963/129140163",
+      "d": 8,
+      "m": 2,
+      "order_2m": 4,
+      "p": 3,
+      "pr_exact": 1,
+      "sr_exact": 8
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "821/3125",
+      "d": 2,
+      "m": 2,
+      "order_2m": 4,
+      "p": 5,
+      "pr_exact": 1,
+      "sr_exact": 2
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "395621/1953125",
+      "d": 4,
+      "m": 2,
+      "order_2m": 4,
+      "p": 5,
+      "pr_exact": 1,
+      "sr_exact": 4
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "152591015621/762939453125",
+      "d": 8,
+      "m": 2,
+      "order_2m": 4,
+      "p": 5,
+      "pr_exact": 1,
+      "sr_exact": 8
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "229/256",
+      "d": 2,
+      "m": 3,
+      "order_2m": 6,
+      "p": 2,
+      "pr_exact": 1,
+      "sr_exact": 2
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "13009/16384",
+      "d": 4,
+      "m": 3,
+      "order_2m": 6,
+      "p": 2,
+      "pr_exact": 1,
+      "sr_exact": 4
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "50527489/67108864",
+      "d": 8,
+      "m": 3,
+      "order_2m": 6,
+      "p": 2,
+      "pr_exact": 1,
+      "sr_exact": 8
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "4513/6561",
+      "d": 2,
+      "m": 3,
+      "order_2m": 6,
+      "p": 3,
+      "pr_exact": 1,
+      "sr_exact": 2
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "2734969/4782969",
+      "d": 4,
+      "m": 3,
+      "order_2m": 6,
+      "p": 3,
+      "pr_exact": 1,
+      "sr_exact": 4
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "1412664164329/2541865828329",
+      "d": 8,
+      "m": 3,
+      "order_2m": 6,
+      "p": 3,
+      "pr_exact": 1,
+      "sr_exact": 8
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "169441/390625",
+      "d": 2,
+      "m": 3,
+      "order_2m": 6,
+      "p": 5,
+      "pr_exact": 1,
+      "sr_exact": 2
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "2215985641/6103515625",
+      "d": 4,
+      "m": 3,
+      "order_2m": 6,
+      "p": 5,
+      "pr_exact": 1,
+      "sr_exact": 4
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "536449127178515641/1490116119384765625",
+      "d": 8,
+      "m": 3,
+      "order_2m": 6,
+      "p": 5,
+      "pr_exact": 1,
+      "sr_exact": 8
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "1967/2048",
+      "d": 2,
+      "m": 4,
+      "order_2m": 8,
+      "p": 2,
+      "pr_exact": 1,
+      "sr_exact": 2
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "473663/524288",
+      "d": 4,
+      "m": 4,
+      "order_2m": 8,
+      "p": 2,
+      "pr_exact": 1,
+      "sr_exact": 4
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "30131487743/34359738368",
+      "d": 8,
+      "m": 4,
+      "order_2m": 8,
+      "p": 2,
+      "pr_exact": 1,
+      "sr_exact": 8
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "144379/177147",
+      "d": 2,
+      "m": 4,
+      "order_2m": 8,
+      "p": 3,
+      "pr_exact": 1,
+      "sr_exact": 2
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "834581467/1162261467",
+      "d": 4,
+      "m": 4,
+      "order_2m": 8,
+      "p": 3,
+      "pr_exact": 1,
+      "sr_exact": 4
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "35216419267319707/50031545098999707",
+      "d": 8,
+      "m": 4,
+      "order_2m": 8,
+      "p": 3,
+      "pr_exact": 1,
+      "sr_exact": 8
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "27594461/48828125",
+      "d": 2,
+      "m": 4,
+      "order_2m": 8,
+      "p": 5,
+      "pr_exact": 1,
+      "sr_exact": 2
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "9370211488061/19073486328125",
+      "d": 4,
+      "m": 4,
+      "order_2m": 8,
+      "p": 5,
+      "pr_exact": 1,
+      "sr_exact": 4
+    },
+    {
+      "ar_strictly_lt_1": true,
+      "bias_exact": "1420282185019073586328061/2910383045673370361328125",
+      "d": 8,
+      "m": 4,
+      "order_2m": 8,
+      "p": 5,
+      "pr_exact": 1,
+      "sr_exact": 8
+    }
+  ],
+  "theorem_tag": "Theorem 3 (General 2m-Tensor Exact Bias & Unbounded ar < pr = 1 < sr = d)"
+}

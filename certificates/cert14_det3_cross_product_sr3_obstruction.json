@@ -1,0 +1,17 @@
+{
+  "rows": [
+    {
+      "all_pairs_have_nonzero_cross_product": true,
+      "hyperplane_count": 7,
+      "p": 2,
+      "pairs_checked": 49
+    },
+    {
+      "all_pairs_have_nonzero_cross_product": true,
+      "hyperplane_count": 13,
+      "p": 3,
+      "pairs_checked": 169
+    }
+  ],
+  "theorem_tag": "Theorem 1 & 2 (Exhaustive Hyperplane Cross-Product Proof of sr(det_3)=3)"
+}

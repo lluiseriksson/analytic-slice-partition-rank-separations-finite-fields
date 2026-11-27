@@ -1,0 +1,451 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!65!black,
+  citecolor=green!45!black,
+  urlcolor=blue!65!black,
+  pdftitle={Exact Analytic, Geometric, Partition, and Slice Rank Separations over Finite Fields},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ar}{\mathrm{ar}}
+\newcommand{\sr}{\mathrm{sr}}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\bias}{\mathrm{bias}}
+\newcommand{\rk}{\mathrm{rank}}
+
+\title{\textbf{Exact Analytic, Geometric, Partition, and Slice Rank\\Separations over Finite Fields}}
+\author{Lluis Eriksson\thanks{Independent Researcher. Code, Lean~4.36.0 proofs, and zero-float certificates archived at \url{https://github.com/lluiseriksson/analytic-slice-partition-rank-separations-finite-fields} (\texttt{v1.0.0}, MIT / CC-BY-4.0, AIRR-FOUNDER-1.0). Manuscript and verification artifacts prepared with Google Antigravity assistance.}}
+\date{November 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish three exact, closed-form separation theorems linking analytic rank ($\ar$), geometric rank ($\gr$), partition rank ($\pr$), and slice rank ($\sr$) of structured multilinear tensors over finite fields $\FF_p$.
+First, on the complete $3$-uniform hypergraph tensor $K_n^{(3)}(x,y,z) = \sum_{i,j,k\text{ distinct}} x_i y_j z_k$, we prove an unbounded characteristic-$2$ versus odd-characteristic phase transition: over $\FF_2$, $\sr_{\FF_2}(K_n^{(3)}) = 3$ for every $n \ge 3$, and every contraction matrix $M_x$ has rank in the exact three-value set $\{0, 2, 2\lfloor(n-1)/2\rfloor\}$, yielding the exact closed-form bias $\bias_{\FF_2}(K_n^{(3)}) = \frac{1}{8} + 7\cdot 2^{-(2\lfloor(n-1)/2\rfloor + 3)}$ and $\ar_{\FF_2}(K_n^{(3)}) < 3$ uniformly; over every odd prime $p \ge 3$, by contrast, $\sr_{\FF_p}(K_n^{(3)}) \in [n-3, n]$ grows linearly, with exact $\bias_{\FF_3}(K_6^{(3)}) = 8821/531441$ ($\ar_{\FF_3} \approx 3.7306 > 3$).
+Second, we derive universal closed-form bias formulas for the $3\times 3$ determinant tensor ($\bias_{\FF_p}(\det_3) = p^{-2} + p^{-3} - p^{-5}$, certifying the strict three-way separation $\ar_{\FF_2}(\det_3) = \log_2(32/11) < 2 = \gr(\det_3) < 3 = \sr(\det_3)$ via a four-line cross-product proof over every field) and for general $n \times n$ matrix multiplication $M_n$ via $q$-binomial rank counts (explicitly $\bias_{\FF_p}(M_2) = (p^4 + 3p^3 - 2p^2 - 2p + 1)/p^7$, certifying the strict finite-field deficit $\ar_{\FF_p}(M_n) < \gr(M_n) = \lceil 3n^2/4\rceil$ for every prime $p$ and $n \ge 2$ with $\lim_{p\to\infty}\ar_{\FF_p}(M_n) = \lceil 3n^2/4\rceil$), accompanied by an exact zero-float contraction-rank atlas of alternating $3$-forms in $\Lambda^3(\FF_2^n)$ separating the $G_2$ Fano $3$-form ($\bias = 29/512$) from the rank-$2$-free maximal $7$-dimensional $3$-form ($\bias = 95/2048$).
+Third, on the balanced $2m$-tensor $T_d^{(2m)} = \prod_{j=1}^m \langle x^{(j)}, y^{(j)}\rangle$, we prove over every field and every $d \ge 2$, $m \ge 2$ the exact unbounded separation $\ar_{\FF_p}(T_d^{(2m)}) < 1 = \pr(T_d^{(2m)}) < d = \sr(T_d^{(2m)})$ via a three-line $I_{d^m}$-flattening bound and exact closed-form bias $1 - ((p-1)/p)^{m-1}(1 - p^{-d})^m$.
+A two-layer verification artifact accompanies the paper: Layer~1 formalizes the cleared-denominator bias identities, $q$-binomial exponent completion, and flattening-rank arithmetic bounds in $20$ constructive, axiom-free Lean~4.36.0 theorems ($0$~\texttt{sorry}, $0$~\texttt{Classical.choice}); Layer~2 verifies all exhaustive finite-field histograms, hyperplane cross-product checks, and brute-force $4$-tensor character sums in $16$ zero-float Python certificates and $56$ adversarial tests.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Higher-order Fourier analysis and the polynomial method rely on four tensor rank invariants governing the ``structure versus randomness'' dichotomy for multilinear forms $T \colon V_1 \times \dots \times V_k \to \FF$ over a finite field $\FF = \FF_p$:
+\begin{itemize}
+  \item \textbf{Analytic rank}~\cite{GowersWolf2011,Lovett2019}:
+  $\bias_{\FF_p}(T) := \mathbb{E}_{x^{(1)},\dots,x^{(k)}}[\omega_p^{T(x^{(1)},\dots,x^{(k)})}] > 0$ ($\omega_p = e^{2\pi i/p}$), and $\ar_{\FF_p}(T) := -\log_p \bias_{\FF_p}(T)$.
+  For $3$-tensors $T(x,y,z) = y^\top M_x z$, orthogonality of characters yields the exact contraction formula
+  \begin{equation}
+    \bias_{\FF_p}(T) = p^{-\dim V_1} \sum_{x \in V_1} p^{-\rk_{\FF_p}(M_x)}.
+    \label{eq:3tensor-bias}
+  \end{equation}
+  \item \textbf{Partition rank}~\cite{Naslund2020}: $\pr_{\FF}(T)$ is the minimum number of summands $g(x_S) h(x_{\bar{S}})$ with nontrivial bipartition $\emptyset \neq S \subsetneq [k]$.
+  \item \textbf{Slice rank}~\cite{Tao2016,SawinTao2016,EllenbergGijswijt2017,Blasiak2017}: $\sr_{\FF}(T)$ restricts partition rank to $1$-vs-$(k-1)$ bipartitions ($|S|=1$). For $k = 3$, $\pr_{\FF}(T) = \sr_{\FF}(T)$, while for $k \ge 4$, $\pr_{\FF}(T) \le \sr_{\FF}(T)$.
+  \item \textbf{Geometric rank}~\cite{KoppartyMoshkovitzZuiddam2023}: for a $3$-tensor $T \colon \FF^{n_1}\times\FF^{n_2}\times\FF^{n_3}\to\FF$, $\gr(T) := \mathrm{codim}_{\overline{\FF}}\{(x,y) : T(x,y,\cdot) \equiv 0\}$.
+\end{itemize}
+
+A remarkable body of work established universal inequalities among these parameters: $\ar_{\FF_p}(T) \le \pr_{\FF_p}(T) \le \sr_{\FF_p}(T)$~\cite{Lovett2019}, polynomial upper bounds on $\pr$ in terms of $\ar$~\cite{Milicevic2019,Janzer2020}, linear equivalence of $\ar, \gr, \sr$ for $3$-tensors~\cite{CohenMoshkovitz2022}, and equivalence of $\pr$ and $\ar$ over sufficiently large fields~\cite{CohenMoshkovitz2023}.
+Despite these asymptotic equivalences, \emph{exact} closed-form evaluations of $\bias_{\FF_p}(T)$ across infinite tensor families—quantifying characteristic phase transitions, finite-field deficits $\gr - \ar_{\FF_p}$, and unbounded order-$2m$ gaps between $\pr$ and $\sr$—remain surprisingly scarce.
+
+In this paper we prove three exact, non-asymptotic theorems closing these gaps:
+\begin{enumerate}
+  \item \textbf{Theorem~\ref{thm:kn3} (Characteristic-$2$ vs.\ Odd-Prime Phase Transition on $K_n^{(3)}$):} Exact three-value contraction-rank classification and closed-form $\FF_2$ bias for all $n \ge 3$ ($\sr_{\FF_2} = 3$, $\ar_{\FF_2} < 3$), contrasting with linear explosion $\sr_{\FF_p} \ge n - 3$ over every odd prime $p \ge 3$ and explicit $\ar_{\FF_3}(K_6^{(3)}) = \log_3(531441/8821) \approx 3.7306 > 3$.
+  \item \textbf{Theorem~\ref{thm:det-mn-alt} (Universal Closed Forms for $\det_3$ and $M_n$, plus $\Lambda^3(\FF_2^n)$ Atlas):} Exact rational bias formulas over all primes $p$ for $\det_3$ and $n\times n$ matrix multiplication $M_n$ via $q$-binomial rank counts, recovering $\lim_{p\to\infty}\ar_{\FF_p}(M_n) = \lceil 3n^2/4\rceil = \gr(M_n)$ while proving strict finite-field deficit $\ar_{\FF_p}(M_n) < \gr(M_n)$ for all $p$ and $n \ge 2$, paired with an exact alternating $3$-form atlas in $\Lambda^3(\FF_2^n)$~\cite{CohenHelminck1988}.
+  \item \textbf{Theorem~\ref{thm:2m} (Unbounded $2m$-Tensor Separation $\ar < \pr = 1 < d = \sr$):} Exact closed-form bias and three-line $I_{d^m}$-flattening proof on $T_d^{(2m)} = \prod_{j=1}^m \langle x^{(j)}, y^{(j)}\rangle$ for all $d \ge 2$, $m \ge 2$, and every field $\FF$.
+\end{enumerate}
+
+\section{Characteristic Phase Transition on Complete \texorpdfstring{$3$}{3}-Hypergraphs \texorpdfstring{$K_n^{(3)}$}{Kn(3)}}
+\label{sec:kn3}
+
+Let $K_n^{(3)} \colon \FF^n \times \FF^n \times \FF^n \to \FF$ be the trilinear form of the complete $3$-uniform hypergraph on $n$ vertices:
+\begin{equation}
+  K_n^{(3)}(x,y,z) := \sum_{\substack{1 \le i,j,k \le n \\ i,j,k \text{ distinct}}} x_i y_j z_k.
+\end{equation}
+Writing $S(u) := \sum_{i=1}^n u_i$ and $\langle u, v \rangle := \sum_{i=1}^n u_i v_i$, inclusion-exclusion gives the universal $\ZZ$-identity
+\begin{equation}
+  K_n^{(3)}(x,y,z) = S(x)S(y)S(z) - S(x)\langle y,z\rangle - S(y)\langle x,z\rangle - S(z)\langle x,y\rangle + 2\sum_{i=1}^n x_i y_i z_i.
+  \label{eq:kn3-id}
+\end{equation}
+The single factor $2$ in front of the diagonal unit tensor $\langle n \rangle := \sum_{i=1}^n x_i y_i z_i$ triggers an unbounded phase transition between characteristic $2$ and every odd characteristic.
+
+\begin{theorem}[Complete $K_n^{(3)}$ Characteristic-$2$ vs.\ Odd-Prime Phase Transition]
+\label{thm:kn3}
+Let $n \ge 3$ be an integer.
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{Characteristic-$2$ collapse and exact closed-form bias:} Over $\FF_2$, $\sr_{\FF_2}(K_n^{(3)}) = 3$ for every $n \ge 3$.
+  Moreover, the contraction matrix $M_x \in \FF_2^{n\times n}$ ($y^\top M_x z = K_n^{(3)}(x,y,z)$) takes rank strictly in $\{0, 2, 2\lfloor(n-1)/2\rfloor\}$ with exact counts:
+  \begin{itemize}
+    \item if $n = 2m$ is even: $\rk(M_x) = 0$ for $x \in \{0,\mathbf{1}\}$ ($2$ vectors), $\rk(M_x) = 2$ for the remaining $2^{n-1}-2$ even-weight vectors, and $\rk(M_x) = n-2$ for all $2^{n-1}$ odd-weight vectors;
+    \item if $n = 2m+1$ is odd: $\rk(M_x) = 0$ for $x = 0$ ($1$ vector), $\rk(M_x) = 2$ for the $2^{n-1}-1$ nonzero even-weight vectors, and $\rk(M_x) = n-1$ for all $2^{n-1}$ odd-weight vectors.
+  \end{itemize}
+  Consequently, both parities unify into the exact closed form
+  \begin{equation}
+    \bias_{\FF_2}(K_n^{(3)}) \;=\; \frac{1}{8} + \frac{7}{2^{2\lfloor (n-1)/2 \rfloor + 3}} \;>\; \frac{1}{8},
+    \qquad
+    \ar_{\FF_2}(K_n^{(3)}) \;<\; 3 \quad \forall\, n \ge 3,
+    \label{eq:kn3-bias-f2}
+  \end{equation}
+  with $\lim_{n\to\infty} \ar_{\FF_2}(K_n^{(3)}) = 3$.
+  \item[\textup{(b)}] \emph{Odd-characteristic linear explosion:} Over every odd prime $p \ge 3$,
+  \begin{equation}
+    \max(3,\, n - 3) \;\le\; \sr_{\FF_p}(K_n^{(3)}) \;\le\; n \qquad \forall\, n \ge 3.
+  \end{equation}
+  Over $\FF_3$, exhaustive certification gives $\bias_{\FF_3}(K_3^{(3)}) = 89/729$, $\bias_{\FF_3}(K_4^{(3)}) = 127/2187$, $\bias_{\FF_3}(K_5^{(3)}) = 127/2187$, and $\bias_{\FF_3}(K_6^{(3)}) = 8821/531441 < 1/27$, witnessing the strict crossing $\ar_{\FF_3}(K_6^{(3)}) \approx 3.7306 > 3 = \sr_{\FF_2}(K_6^{(3)})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of \textup{(a)}.}
+Over $\FF_2$, $2 = 0$, so~\eqref{eq:kn3-id} collapses to
+\begin{equation}
+  K_n^{(3)}(x,y,z) = S(x)\bigl(S(y)S(z) + \langle y,z\rangle\bigr) + S(y)\langle x,z\rangle + S(z)\langle x,y\rangle,
+\end{equation}
+which displays $3$ slices, proving $\sr_{\FF_2}(K_n^{(3)}) \le 3$.
+For the lower bound $\sr_{\FF_2}(K_n^{(3)}) \ge 3$, restricting to coordinates $\{1,2,3\}$ yields $K_3^{(3)}$, which over $\FF_2$ coincides with $\det_3(x,y,z) = \langle x \times y, z\rangle$.
+By monotonicity of slice rank under coordinate restriction, it suffices to show $\sr_{\FF}(\det_3) = 3$ over any field $\FF$.
+Suppose $\det_3$ had slice rank $\le 2$.
+By $S_3$-symmetry across modes, either (i) both slices are in the first mode—impossible since the matrices $M_{e_1}, M_{e_2}, M_{e_3}$ are linearly independent ($\dim \mathrm{span}\{M_x\} = 3 > 2$)—or (ii) $\det_3(x,y,z) = \ell(x)B(y,z) + m(y)C(x,z)$.
+In case~(ii), let $U = \ker(\ell)$ and $V = \ker(m)$; both have dimension $\ge 2$ in $\FF^3$.
+Pick any nonzero $u \in U$. Since $\dim V \ge 2 > 1 = \dim\mathrm{span}(u)$, there exists $v \in V$ linearly independent of $u$, whence $u \times v \neq 0$ and $\det_3(u,v,\cdot) \not\equiv 0$, contradicting $\ell(u) = m(v) = 0$.
+Thus $\sr_{\FF}(\det_3) = 3$ over every field $\FF$, and hence $\sr_{\FF_2}(K_n^{(3)}) = 3$ for all $n \ge 3$.
+
+Next, for any $x \in \FF_2^n$, the contraction matrix is
+\begin{equation}
+  M_x = S(x)(J_n + I_n) + \mathbf{1} x^\top + x \mathbf{1}^\top \in \FF_2^{n\times n}.
+\end{equation}
+Note that $M_x$ is alternating (symmetric with zero diagonal since $(M_x)_{ii} = x_i + x_i = 0$ in $\FF_2$).
+\begin{itemize}
+  \item If $S(x) = 0$: $M_x = \mathbf{1} x^\top + x \mathbf{1}^\top$. This vanishes iff $x \in \{0, \mathbf{1}\}$ (note $S(\mathbf{1}) = 0$ iff $n$ is even), and otherwise $x, \mathbf{1}$ are linearly independent so $\rk(M_x) = 2$.
+  \item If $S(x) = 1$: $M_x v = 0 \iff v = (S(v) + \langle x,v\rangle)\mathbf{1} + S(v) x$.
+  If $x = \mathbf{1}$ (which occurs with $S(\mathbf{1}) = 1$ iff $n = 2m+1$ is odd), then $M_{\mathbf{1}} = J_n + I_n$, so $M_{\mathbf{1}} v = 0 \iff v = S(v)\mathbf{1}$, giving $\ker(M_{\mathbf{1}}) = \mathrm{span}\{\mathbf{1}\}$, $\dim\ker(M_{\mathbf{1}}) = 1$, and $\rk(M_{\mathbf{1}}) = n - 1 = 2m$.
+  Otherwise $x \neq \mathbf{1}$ (which is automatic for even $n$ since $S(\mathbf{1}) = 0 \neq 1$), so $x$ and $\mathbf{1}$ are linearly independent.
+  Writing $v = \alpha\mathbf{1} + \beta x$ ($\alpha,\beta \in \FF_2$), we have $S(v) = \alpha(n\bmod 2) + \beta$ and $\langle x, v\rangle = \alpha S(x) + \beta\langle x,x\rangle = \alpha + \beta$ (since $\langle x,x\rangle = S(x) = 1$ over $\FF_2$).
+  Equating coefficients of the linearly independent vectors $\mathbf{1}$ and $x$ in the kernel equation gives $\alpha(n\bmod 2) = 0$.
+  When $n = 2m$ is even, both $\alpha$ and $\beta$ are free, so $\dim\ker(M_x) = 2$ and $\rk(M_x) = n - 2 = 2(m-1)$.
+  When $n = 2m+1$ is odd and $x \neq \mathbf{1}$, $\alpha = 0$ and $\beta$ is free, so $\dim\ker(M_x) = 1$ and $\rk(M_x) = n - 1 = 2m$.
+\end{itemize}
+Substituting these exact rank counts into~\eqref{eq:3tensor-bias}:
+for even $n = 2m$,
+\begin{equation}
+  \bias_{\FF_2}(K_{2m}^{(3)}) = 2^{-2m}\Bigl(2 + (2^{2m-1}-2)2^{-2} + 2^{2m-1} 2^{-(2m-2)}\Bigr)
+  = \frac{1}{8} + \frac{7}{2^{2m+1}};
+\end{equation}
+for odd $n = 2m+1$,
+\begin{equation}
+  \bias_{\FF_2}(K_{2m+1}^{(3)}) = 2^{-(2m+1)}\Bigl(1 + (2^{2m}-1)2^{-2} + 2^{2m} 2^{-2m}\Bigr)
+  = \frac{1}{8} + \frac{7}{2^{2m+3}}.
+\end{equation}
+Since $2\lfloor(n-1)/2\rfloor + 3$ equals $2m+1$ for $n=2m$ and $2m+3$ for $n=2m+1$,~\eqref{eq:kn3-bias-f2} follows.
+
+\medskip
+\noindent\emph{Proof of \textup{(b)}.}
+Over any odd prime $p \ge 3$, $2 \in \FF_p^\times$ is invertible.
+By Tao's diagonal slice-rank lemma~\cite{Tao2016}, $\sr_{\FF_p}\bigl(2\sum_{i=1}^n x_i y_i z_i\bigr) = n$.
+Rearranging~\eqref{eq:kn3-id} expresses $2\sum_{i=1}^n x_i y_i z_i$ as $K_n^{(3)}(x,y,z)$ minus a sum of $3$ slices $S(x)(S(y)S(z) - \langle y,z\rangle) - S(y)\langle x,z\rangle - S(z)\langle x,y\rangle$.
+Subadditivity of slice rank yields $n \le \sr_{\FF_p}(K_n^{(3)}) + 3$, while expanding $K_n^{(3)}$ along $x_1,\dots,x_n$ gives $\sr_{\FF_p}(K_n^{(3)}) \le n$.
+To establish the uniform floor $\sr_{\FF_p}(K_n^{(3)}) \ge 3$ for $n \ge 3$, restrict to coordinates $\{1,2,3\}$ to obtain $K_3^{(3)}$, whose contraction matrix $M_u$ at $u = (u_1, u_2, u_3)$ has entries $(M_u)_{ij} = u_k$ for $\{i,j,k\}=\{1,2,3\}$ and zero diagonal.
+If $K_3^{(3)}$ had slice rank $\le 2$, then by $S_3$-symmetry either both slices lie in one mode (impossible since $M_{e_1}, M_{e_2}, M_{e_3}$ are linearly independent) or $K_3^{(3)}(x,y,z) = \ell(x)B(y,z) + m(y)C(x,z)$.
+In the latter case, the $2$-dimensional subspace $U = \ker(\ell) \subset \FF_p^3$ contains a vector $u$ with at least two nonzero coordinates; any such $u$ has $\rk(M_u) \ge 2$ (if $u_3=0$ and $u_1,u_2 \neq 0$, rows $1$ and $3$ are independent; if $u_1 u_2 u_3 \neq 0$, the top-left $2\times 2$ minor is $-u_3^2 \neq 0$).
+Hence $\dim\ker(M_u) \le 1 < 2 \le \dim\ker(m)$, so some $v \in \ker(m)$ satisfies $M_u v \neq 0$, contradicting $K_3^{(3)}(u,v,\cdot) \equiv 0$.
+Thus $\sr_{\FF_p}(K_n^{(3)}) \ge \max(3, n-3)$.
+The exact $\FF_3$ biases for $n \in \{3,4,5,6\}$ are certified by exhaustive rank evaluation over $\FF_3^n$ (Certificate~\texttt{cert02}).
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_kn3_phase_transition.png}
+  \caption{\textbf{Characteristic-$2$ collapse vs.\ odd-prime explosion on $K_n^{(3)}$.}
+  \textup{(a)} Exact $\ar_{\FF_2}(K_n^{(3)}) < 3 = \sr_{\FF_2}(K_n^{(3)})$ vs.\ $\ar_{\FF_3}(K_n^{(3)})$ crossing $3$ at $n = 6$ ($3.7306$) and the universal odd-$p$ lower bound $\sr_{\FF_p}(K_n^{(3)}) \ge \max(3, n - 3)$.
+  \textup{(b)} Exact three-value contraction-rank spectrum of $K_8^{(3)}$ over $\FF_2$ ($\{0:2,\, 2:126,\, 6:128\}$).}
+  \label{fig:kn3}
+\end{figure}
+
+\section{Universal Bias Formulas for \texorpdfstring{$\det_3$}{det3} and \texorpdfstring{$M_n$}{Mn}, and the \texorpdfstring{$\Lambda^3(\FF_2^n)$}{Lambda3(F2n)} Atlas}
+\label{sec:det-mn}
+
+We next evaluate the exact analytic rank of the two canonical benchmark $3$-tensors in algebraic complexity—the $3\times 3$ determinant $\det_3$ and $n\times n$ matrix multiplication $M_n(X,Y,Z) = \mathrm{tr}(XYZ)$—across all prime fields $\FF_p$, alongside a zero-float classification of alternating $3$-forms over $\FF_2$.
+
+\begin{theorem}[Universal $\det_3$ and $M_n$ Biases, Finite-Field Deficits, and $\Lambda^3(\FF_2^n)$ Atlas]
+\label{thm:det-mn-alt}
+\leavevmode
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{Universal $\det_3$ three-way separation:} For every prime $p \ge 2$,
+  \begin{equation}
+    \bias_{\FF_p}(\det_3) \;=\; \frac{1}{p^2} + \frac{1}{p^3} - \frac{1}{p^5} \;>\; \frac{1}{p^2},
+  \end{equation}
+  certifying the strict three-way hierarchy $\ar_{\FF_p}(\det_3) < 2 = \gr(\det_3) < 3 = \sr_{\FF_p}(\det_3)$ for every prime $p$ (at $p = 2$: $\ar_{\FF_2}(\det_3) = \log_2(32/11) \approx 1.5406$, ratio $\sr/\ar \approx 1.9473$).
+  \item[\textup{(b)}] \emph{Universal $q$-binomial bias for $M_n$ and finite-field deficit:} For every $n \ge 1$ and every prime $p \ge 2$, let $N_p(n, r) := \prod_{i=0}^{r-1} \frac{(p^n - p^i)^2}{p^r - p^i}$ be the number of $n\times n$ matrices over $\FF_p$ of rank $r$. Then
+  \begin{equation}
+    \bias_{\FF_p}(M_n) \;=\; p^{-n^2} \sum_{r=0}^n N_p(n, r)\, p^{-n r}.
+    \label{eq:mn-bias}
+  \end{equation}
+  For $n = 2$, this simplifies to the exact rational function
+  \begin{equation}
+    \bias_{\FF_p}(M_2) \;=\; \frac{p^4 + 3p^3 - 2p^2 - 2p + 1}{p^7} \;>\; \frac{1}{p^3}
+    \qquad \forall\, p \ge 2
+  \end{equation}
+  (at $p = 2$: $\bias_{\FF_2}(M_2) = 29/128$, giving $\ar_{\FF_2}(M_2) = \log_2(128/29) \approx 2.1420 < 3 = \gr(M_2) < 4 = \sr(M_2)$, where $\sr(M_n) = n^2$ by~\cite{Blasiak2017,KoppartyMoshkovitzZuiddam2023}).
+  For every $n \ge 2$ and every prime $p \ge 2$, $\ar_{\FF_p}(M_n) < \lceil 3n^2/4\rceil = \gr(M_n)$ strictly, while
+  \begin{equation}
+    \lim_{p \to \infty} \ar_{\FF_p}(M_n) \;=\; \left\lceil \frac{3n^2}{4} \right\rceil \;=\; \gr(M_n).
+  \end{equation}
+  \item[\textup{(c)}] \emph{Exact $\Lambda^3(\FF_2^n)$ alternating $3$-form atlas:} Exhaustive rank verification in $\Lambda^3(\FF_2^7)$~\cite{CohenHelminck1988} certifies that the $G_2$ Fano $3$-form $\omega_{\mathrm{Fano}}$ (sum over the $7$ lines of $\mathrm{PG}(2,2)$) has histogram $\{0:1,\, 2:7,\, 4:56,\, 6:64\}$ and $\bias_{\FF_2}(\omega_{\mathrm{Fano}}) = 29/512$ ($\ar \approx 4.1420$).
+  By contrast, the form $\omega_{\max} = e_{012} + e_{345} + e_{036} + e_{146} + e_{256} + e_{013}$ is rank-$2$-free with histogram $\{0:1,\, 4:63,\, 6:64\}$ and strictly lower bias $\bias_{\FF_2}(\omega_{\max}) = 95/2048 < 29/512$ ($\ar \approx 4.4301$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of \textup{(a)}.}
+For $\det_3(x,y,z) = \langle x \times y, z\rangle$, the contraction matrix $M_x$ is the $3\times 3$ skew-symmetric cross-product operator $y \mapsto x \times y$, which has rank $0$ for $x = 0$ ($1$ vector) and rank $2$ for all $p^3 - 1$ nonzero vectors $x \in \FF_p^3$.
+Formula~\eqref{eq:3tensor-bias} immediately yields $\bias_{\FF_p}(\det_3) = p^{-3}(1 + (p^3 - 1)p^{-2}) = p^{-2} + p^{-3} - p^{-5} > p^{-2}$, so $\ar_{\FF_p}(\det_3) < 2$.
+Over $\overline{\FF}$, the zero locus $\{(x,y) : x \times y = 0\}$ is the union of $\{x=0\}$ ($\dim 3$), $\{y=0\}$ ($\dim 3$), and $\{y = \lambda x\}$ ($\dim 4$), hence has dimension $4$ and codimension $\gr(\det_3) = 6 - 4 = 2$.
+We already proved $\sr_{\FF}(\det_3) = 3$ over every field in Theorem~\ref{thm:kn3}(a).
+
+\medskip
+\noindent\emph{Proof of \textup{(b)}.}
+For $M_n(X,Y,Z) = \mathrm{tr}(XYZ)$ on $\FF_p^{n\times n}$, fixing $X$ produces the bilinear form $B_X(Y, Z) = \mathrm{tr}((XY)Z)$.
+Because left multiplication $Y \mapsto XY$ on $\FF_p^{n\times n}$ acts independently on each of the $n$ columns of $Y$, its matrix rank is exactly $n \cdot \rk(X)$, and since $(A, Z) \mapsto \mathrm{tr}(AZ)$ is non-degenerate, $\rk(B_X) = n \cdot \rk(X)$.
+Summing~\eqref{eq:3tensor-bias} over the rank strata $r = 0,\dots,n$ of $\FF_p^{n\times n}$ yields~\eqref{eq:mn-bias}.
+
+For $n = 2$, $N_p(2,0) = 1$, $N_p(2,1) = (p^2-1)(p+1)$, and $N_p(2,2) = (p^2-1)(p^2-p)$, giving
+\begin{equation}
+  \bias_{\FF_p}(M_2) = p^{-4}\Bigl(1 + (p^2-1)(p+1)p^{-2} + (p^2-1)(p^2-p)p^{-4}\Bigr)
+  = \frac{p^4 + 3p^3 - 2p^2 - 2p + 1}{p^7},
+\end{equation}
+which strictly exceeds $p^{-3}$ because $3p^3 - 2p^2 - 2p + 1 > 0$ for all $p \ge 2$.
+For general $n \ge 2$, the degree in $p$ of $N_p(n,r)$ is $\sum_{i=0}^{r-1}(2n - r) = 2nr - r^2$ with leading coefficient $1$.
+Thus the $r$-th term of~\eqref{eq:mn-bias} scales as $p^{-n^2 + nr - r^2}$.
+Completing the square yields
+\begin{equation}
+  4(n^2 - nr + r^2) = 3n^2 + (2r - n)^2 \ge 3n^2,
+  \label{eq:mn-square}
+\end{equation}
+whose minimum over integers $r \in \{0,\dots,n\}$ is attained at $r^* = \lfloor n/2\rfloor$ (and also $\lceil n/2\rceil$ when $n$ is odd), giving minimum exponent $e(n) = n^2 - nr^* + (r^*)^2 = \lceil 3n^2/4\rceil = \gr(M_n)$~\cite{KoppartyMoshkovitzZuiddam2023}.
+Because $r^* = \lfloor n/2\rfloor \ge 1$ satisfies $n - r^* \ge r^* \ge 1$, every index $0 \le i \le r^* - 1$ obeys $v := p^{i-n} \le p^{-r^*} u \le u/2$, where $u := p^{i-r^*} \in (0, 1/p]$.
+Hence $(1 - v)^2 = 1 - 2v + v^2 > 1 - 2v \ge 1 - u$, so every factor in
+\begin{equation}
+  \frac{N_p(n, r^*)}{p^{2n r^* - (r^*)^2}} = \prod_{i=0}^{r^*-1} \frac{(1 - p^{i-n})^2}{1 - p^{i-r^*}}
+\end{equation}
+strictly exceeds $1$.
+Consequently $N_p(n, r^*) > p^{2n r^* - (r^*)^2}$, and since all remaining summands in~\eqref{eq:mn-bias} are strictly positive,
+\begin{equation}
+  \bias_{\FF_p}(M_n) \;>\; p^{-n^2} N_p(n, r^*)\, p^{-n r^*} \;>\; p^{-(n^2 - n r^* + (r^*)^2)} \;=\; p^{-\lceil 3n^2/4\rceil}
+\end{equation}
+holds unconditionally for every $n \ge 2$ and every prime $p \ge 2$, proving $\ar_{\FF_p}(M_n) < \gr(M_n)$.
+Meanwhile, $\lim_{p\to\infty} p^{e(n)} \bias_{\FF_p}(M_n)$ equals $1$ for even $n$ and $2$ for odd $n$ (from the two minimizing strata $r = \lfloor n/2\rfloor, \lceil n/2\rceil$), so taking $-\log_p$ gives $\lim_{p\to\infty} \ar_{\FF_p}(M_n) = e(n) = \lceil 3n^2/4\rceil$.
+
+\medskip
+\noindent\emph{Proof of \textup{(c)}.}
+Direct exact Gaussian-elimination rank census over all $128$ vectors $x \in \FF_2^7$ (Certificates~\texttt{cert08} and~\texttt{cert09}) certifies the two histograms and rational biases:
+$\bias_{\FF_2}(\omega_{\mathrm{Fano}}) = (1 + 7/4 + 56/16 + 64/64)/128 = 29/512$, and
+$\bias_{\FF_2}(\omega_{\max}) = (1 + 63/16 + 64/64)/128 = 95/2048 < 29/512$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_det3_mn_and_fano_atlas.png}
+  \caption{\textbf{Universal finite-field deficits and $\Lambda^3(\FF_2^7)$ contraction spectra.}
+  \textup{(a)} Exact finite-field deficit $\gr(T) - \ar_{\FF_p}(T) > 0$ for $\det_3$ and $M_2, M_3, M_4$ across $p \in \{2, 3, 5, 7, 11\}$ via~\eqref{eq:mn-bias}.
+  \textup{(b)} Exact contraction-rank spectra in $\Lambda^3(\FF_2^7)$ separating the $G_2$ Fano $3$-form ($7$ rank-$2$ points of $\mathrm{PG}(2,2)$, $\bias = 29/512$) from the rank-$2$-free maximal $3$-form $\omega_{\max}$ ($\bias = 95/2048$).}
+  \label{fig:det-mn}
+\end{figure}
+
+\section{Unbounded \texorpdfstring{$2m$}{2m}-Tensor Separation Between Analytic, Partition, and Slice Rank}
+\label{sec:2m}
+
+For tensors of order $k \ge 4$, partition rank and slice rank diverge dramatically.
+Consider the balanced order-$2m$ tensor $T_d^{(2m)} \colon (\FF^d)^{2m} \to \FF$ defined by
+\begin{equation}
+  T_d^{(2m)}\bigl(x^{(1)}, y^{(1)}, \dots, x^{(m)}, y^{(m)}\bigr) := \prod_{j=1}^m \langle x^{(j)}, y^{(j)} \rangle.
+\end{equation}
+
+\begin{theorem}[Exact Unbounded $2m$-Tensor Separation $\ar < \pr = 1 < d = \sr$]
+\label{thm:2m}
+Let $d \ge 2$ and $m \ge 2$ be integers.
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{Universal field-independent partition vs.\ slice rank gap:} Over every field $\FF$,
+  \begin{equation}
+    \pr_{\FF}\bigl(T_d^{(2m)}\bigr) = 1 \qquad\text{and}\qquad \sr_{\FF}\bigl(T_d^{(2m)}\bigr) = d.
+  \end{equation}
+  \item[\textup{(b)}] \emph{Exact closed-form analytic rank over every finite field $\FF_p$:} For every prime $p \ge 2$,
+  \begin{equation}
+    \bias_{\FF_p}\bigl(T_d^{(2m)}\bigr) \;=\; 1 - \left(\frac{p - 1}{p}\right)^{m - 1} \bigl(1 - p^{-d}\bigr)^m \;>\; \frac{1}{p},
+    \label{eq:2m-bias}
+  \end{equation}
+  so $\ar_{\FF_p}(T_d^{(2m)}) < 1 = \pr_{\FF_p}(T_d^{(2m)}) < d = \sr_{\FF_p}(T_d^{(2m)})$ strictly for all $d \ge 2$, $m \ge 2$, and $p \ge 2$, with asymptotic ceiling $\lim_{d\to\infty} \ar_{\FF_p}(T_d^{(2m)}) = -\log_p\bigl(1 - ((p-1)/p)^{m-1}\bigr)$ (which equals $1$ at $m = 2$ and decays exponentially in $m$ for $m \ge 3$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of \textup{(a)}.}
+Since $m \ge 2$, $T_d^{(2m)}$ is a single product of the $2$-tensor $\langle x^{(1)}, y^{(1)}\rangle$ and the $(2m-2)$-tensor $\prod_{j=2}^m \langle x^{(j)}, y^{(j)}\rangle$, so $\pr_{\FF}(T_d^{(2m)}) = 1$.
+Expanding $\langle x^{(1)}, y^{(1)}\rangle = \sum_{i=1}^d x^{(1)}_i y^{(1)}_i$ writes $T_d^{(2m)}$ as a sum of $d$ slices, giving $\sr_{\FF}(T_d^{(2m)}) \le d$.
+
+For the matching lower bound, flatten $T_d^{(2m)}$ across the bipartition $A := (x^{(1)},\dots,x^{(m)})$ versus $B := (y^{(1)},\dots,y^{(m)})$ into a $d^m \times d^m$ matrix over $\FF$.
+Its flattening matrix is the Kronecker product $I_d^{\otimes m} = I_{d^m}$, which has rank $d^m$ over every field $\FF$.
+By contrast, consider any slice $f(x^{(r)}) g$ separating $x^{(r)}$ from the other $2m - 1$ modes (the case $f(y^{(r)}) g$ is symmetric).
+Up to permuting factors in $A$, its $A$-vs-$B$ flattening is the Kronecker product of $f \in \FF^d$ with a $d^{m-1} \times d^m$ flattening of $g$, whose matrix rank is at most $d^{m-1}$.
+Therefore every slice has $A$-vs-$B$ flattening rank at most $d^{m-1}$.
+By rank subadditivity, $d^m \le \sr_{\FF}(T_d^{(2m)})\cdot d^{m-1}$, yielding $\sr_{\FF}(T_d^{(2m)}) \ge d$.
+
+\medskip
+\noindent\emph{Proof of \textup{(b)}.}
+Let $Z_j := \langle x^{(j)}, y^{(j)}\rangle \in \FF_p$ for independent uniform $(x^{(j)}, y^{(j)}) \in \FF_p^d \times \FF_p^d$.
+If $x^{(j)} = 0$ (probability $p^{-d}$), then $Z_j = 0$; if $x^{(j)} \neq 0$ (probability $1 - p^{-d}$), then $Z_j$ is uniform over $\FF_p$.
+Hence $Z_j$ is nonzero with probability $q_{\mathrm{nz}} := \frac{p-1}{p}(1 - p^{-d})$, and conditioned on $Z_j \neq 0$, $Z_j$ is uniform on $\FF_p^\times$.
+By independence, the product $Z := \prod_{j=1}^m Z_j$ is nonzero with probability $q_{\mathrm{nz}}^m$, and conditioned on $Z \neq 0$, $Z$ is uniform on $\FF_p^\times$ (whose additive character average is $\frac{1}{p-1}\sum_{a \in \FF_p^\times} \omega_p^a = -\frac{1}{p-1}$).
+Evaluating $\bias_{\FF_p}(T_d^{(2m)}) = \mathbb{E}[\omega_p^Z]$ gives
+\begin{equation}
+  \bias_{\FF_p}\bigl(T_d^{(2m)}\bigr)
+  = (1 - q_{\mathrm{nz}}^m)\cdot 1 + q_{\mathrm{nz}}^m \left(-\frac{1}{p - 1}\right)
+  = 1 - \frac{p}{p - 1} q_{\mathrm{nz}}^m
+  = 1 - \left(\frac{p - 1}{p}\right)^{m - 1} (1 - p^{-d})^m.
+\end{equation}
+Since $m \ge 2$ and $d \ge 1$, both $((p-1)/p)^{m-1} \le (p-1)/p$ and $(1 - p^{-d})^m < 1$, so $\bias_{\FF_p}(T_d^{(2m)}) > 1 - \frac{p-1}{p} = \frac{1}{p}$ strictly, proving $\ar_{\FF_p}(T_d^{(2m)}) < 1$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_2m_tensor_unbounded_gap.png}
+  \caption{\textbf{Unbounded $2m$-tensor separation $\ar < \pr = 1 < d = \sr$.}
+  \textup{(a)} Exact rank hierarchy on $T_d^{(4)} = \langle x,y\rangle\langle z,w\rangle$: $\sr = d$ grows linearly over every field while $\pr = 1$ and $\ar_{\FF_p} < 1$.
+  \textup{(b)} Exponential decay of the asymptotic analytic-rank ceiling $\lim_{d\to\infty}\ar_{\FF_p}(T_d^{(2m)}) = -\log_p(1 - ((p-1)/p)^{m-1})$ with factor count $m$.}
+  \label{fig:2m}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4.5pt}
+  \caption{Exact zero-float bias and rank-hierarchy census verified across Certificates~\texttt{cert01}--\texttt{cert16}.}
+  \label{tab:census}
+  \begin{tabular}{@{}llllll@{}}
+    \toprule
+    Tensor family & Field & Exact bias $\bias_{\FF_p}$ & $\ar_{\FF_p}$ & $\gr / \pr$ & $\sr$ \\
+    \midrule
+    $K_n^{(3)}$ ($n=3,4$) & $\FF_2$ & $11/32$ & $1.5406$ & $\gr=2$ ($n=3$) & $3$ \\
+    $K_n^{(3)}$ ($n=5,6$) & $\FF_2$ & $23/128$ & $2.4764$ & $\le 3$ & $3$ \\
+    $K_n^{(3)}$ ($n=7,8$) & $\FF_2$ & $71/512$ & $2.8503$ & $\le 3$ & $3$ \\
+    $K_6^{(3)}$ & $\FF_3$ & $8821/531441$ & $3.7306$ & $\pr \ge 4$ & $\in [4, 6]$ \\
+    $\det_3$ & $\FF_p$ & $p^{-2} + p^{-3} - p^{-5}$ & $< 2$ ($1.5406$ at $p=2$) & $\gr = 2$ & $3$ \\
+    $M_2$ & $\FF_p$ & $(p^4+3p^3-2p^2-2p+1)/p^7$ & $< 3$ ($2.1420$ at $p=2$) & $\gr = 3$ & $4$ \\
+    $G_2$ Fano $\omega_{\mathrm{Fano}}$ & $\FF_2$ & $29/512$ & $4.1420$ & --- & $\in [5,7]$ \\
+    Rank-$2$-free $\omega_{\max}$ & $\FF_2$ & $95/2048$ & $4.4301$ & --- & $\in [5,7]$ \\
+    $T_d^{(4)}$ ($d \ge 2$) & $\FF_p$ & $1 - \frac{p-1}{p}(1-p^{-d})^2$ & $< 1$ & $\pr = 1$ & $d$ \\
+    $T_d^{(2m)}$ ($d,m \ge 2$) & $\FF_p$ & $1 - (\frac{p-1}{p})^{m-1}(1-p^{-d})^m$ & $< 1$ & $\pr = 1$ & $d$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Formal Verification Architecture and Scope}
+\label{sec:verification}
+
+Our verification artifact cleanly separates machine-checked algebraic identities from exact zero-float finite-field computations:
+
+\begin{itemize}
+  \item \textbf{Layer 1 — Constructive Lean~4.36.0 Kernel} (\nolinkurl{lean/AnalyticSlicePartitionRank.lean}):
+  Twenty theorems compiled under \nolinkurl{lean -DwarningAsError=true} with zero external dependencies, zero \texttt{sorry}, and zero \texttt{Classical.choice} (audited via \texttt{\#print axioms}).
+  Layer~1 machine-checks the cleared $K_n^{(3)}$ $\FF_2$ bias numerator identities and strict $\bias > 1/8$ bound (\texttt{thm01}--\texttt{thm04}), the char-$2$ vs.\ odd-$p$ phase-transition separation (\texttt{thm05}), the universal $\det_3$ and $M_2$ rank-partition and closed-form bias identities with strict finite-field deficits for all $p \ge 2$ (\texttt{thm06}--\texttt{thm12}), the exact $M_n$ exponent square-completion $4(n^2-nr+r^2) = 3n^2 + (2r-n)^2$ (\texttt{thm13}), the $2m$-tensor flattening implication $d^m \le s\, d^{m-1} \Rightarrow d \le s$ and strict $\ar < 1$ inequalities (\texttt{thm14}--\texttt{thm17}), and exact rational checks for $\omega_{\mathrm{Fano}}$, $\omega_{\max}$, and $K_6^{(3)}$ over $\FF_3$ (\texttt{thm18}--\texttt{thm20}).
+  The linear-algebraic kernel dimensions, character-orthogonality sums, and Kronecker-flattening constructions are proved in full detail in Sections~\ref{sec:kn3}--\ref{sec:2m}.
+
+  \item \textbf{Layer 2 — Zero-Float Exact Python Verifier} (\nolinkurl{verification/verify_tensor_ranks_fp.py}):
+  An AST-audited pure standard-library verifier using strictly \texttt{int} and \nolinkurl{fractions.Fraction} (zero floating-point operations, zero numeric division or exponentiation, zero \nolinkurl{limit_denominator}), emitting $16$ SHA-256 certificates under \nolinkurl{certificates/MANIFEST.json} and validated by $56$ adversarial \texttt{pytest} checks.
+  Layer~2 independently executes exact Gaussian elimination over $\FF_p$ across all slice vectors for $K_n^{(3)}$ ($\FF_2$ $n \le 9$, $\FF_3$ $n \le 6$, $\FF_5$ $n \le 4$), $\det_3$ ($p \in \{2,3,5,7\}$), $M_2$ ($p \in \{2,3,5\}$), $M_n$ $q$-binomial tables ($n \le 5, p \le 11$), alternating $3$-forms in $\Lambda^3(\FF_2^n)$ ($n \le 7$), cyclic group tensors $C_3,\dots,C_7$, exhaustive hyperplane cross-product checks for $\sr(\det_3)=3$, and brute-force $4$-tensor character sums matching~\eqref{eq:2m-bias}.
+\end{itemize}
+
+\begin{thebibliography}{13}
+
+\bibitem{Blasiak2017}
+J.~Blasiak, T.~Church, H.~Cohn, J.~A.~Grochow, E.~Naslund, W.~F.~Sawin, and C.~Umans,
+\emph{On cap sets and the group-theoretic approach to matrix multiplication},
+Discrete Anal.\ \textbf{2017}:3, 27~pp.
+
+\bibitem{CohenHelminck1988}
+A.~M.~Cohen and A.~G.~Helminck,
+\emph{Trilinear alternating forms on a vector space of dimension 7},
+Comm.\ Algebra \textbf{16} (1988), 1--25.
+
+\bibitem{CohenMoshkovitz2022}
+A.~Cohen and G.~Moshkovitz,
+\emph{Structure vs.\ randomness for bilinear maps},
+Discrete Anal.\ \textbf{2022}:12, 21~pp.
+
+\bibitem{CohenMoshkovitz2023}
+A.~Cohen and G.~Moshkovitz,
+\emph{Partition and analytic rank are equivalent over large fields},
+Duke Math.\ J.\ \textbf{172} (2023), 2433--2470.
+
+\bibitem{EllenbergGijswijt2017}
+J.~S.~Ellenberg and D.~Gijswijt,
+\emph{On large subsets of $\mathbb{F}_q^n$ with no three-term arithmetic progression},
+Ann.\ of Math.\ \textbf{185} (2017), 339--343.
+
+\bibitem{GowersWolf2011}
+W.~T.~Gowers and J.~Wolf,
+\emph{Linear forms and higher-degree uniformity for functions on $\mathbb{F}_p^n$},
+Geom.\ Funct.\ Anal.\ \textbf{21} (2011), 36--69.
+
+\bibitem{Janzer2020}
+O.~Janzer,
+\emph{Polynomial bound for the partition rank vs the analytic rank of tensors},
+Discrete Anal.\ \textbf{2020}:7, 18~pp.
+
+\bibitem{KoppartyMoshkovitzZuiddam2023}
+S.~Kopparty, G.~Moshkovitz, and J.~Zuiddam,
+\emph{Geometric rank of tensors and subrank of matrix multiplication},
+Discrete Anal.\ \textbf{2023}:1, 25~pp.
+
+\bibitem{Lovett2019}
+S.~Lovett,
+\emph{The analytic rank of tensors and its applications},
+Discrete Anal.\ \textbf{2019}:7, 10~pp.
+
+\bibitem{Milicevic2019}
+L.~Mili\'cevi\'c,
+\emph{Polynomial bound for partition rank in terms of analytic rank},
+Geom.\ Funct.\ Anal.\ \textbf{29} (2019), 1503--1530.
+
+\bibitem{Naslund2020}
+E.~Naslund,
+\emph{The partition rank of a tensor and $k$-right corners in $\mathbb{F}_q^n$},
+J.\ Combin.\ Theory Ser.\ A \textbf{174} (2020), 105190.
+
+\bibitem{SawinTao2016}
+W.~Sawin and T.~Tao,
+\emph{Notes on the slice rank of tensors},
+blog post, August 2016.
+
+\bibitem{Tao2016}
+T.~Tao,
+\emph{A symmetric formulation of the Croot--Lev--Pach--Ellenberg--Gijswijt capset bound},
+blog post, May 2016.
+
+\end{thebibliography}
+
+\end{document}

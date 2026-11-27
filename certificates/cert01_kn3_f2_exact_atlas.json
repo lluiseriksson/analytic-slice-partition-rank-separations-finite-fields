@@ -1,0 +1,75 @@
+{
+  "rows": [
+    {
+      "bias_exact": "11/32",
+      "formula_exact": "11/32",
+      "matches_closed_form": true,
+      "n": 3,
+      "slice_rank_histogram": {
+        "0": 1,
+        "2": 7
+      },
+      "strictly_gt_one_eighth": true
+    },
+    {
+      "bias_exact": "11/32",
+      "formula_exact": "11/32",
+      "matches_closed_form": true,
+      "n": 4,
+      "slice_rank_histogram": {
+        "0": 2,
+        "2": 14
+      },
+      "strictly_gt_one_eighth": true
+    },
+    {
+      "bias_exact": "23/128",
+      "formula_exact": "23/128",
+      "matches_closed_form": true,
+      "n": 5,
+      "slice_rank_histogram": {
+        "0": 1,
+        "2": 15,
+        "4": 16
+      },
+      "strictly_gt_one_eighth": true
+    },
+    {
+      "bias_exact": "23/128",
+      "formula_exact": "23/128",
+      "matches_closed_form": true,
+      "n": 6,
+      "slice_rank_histogram": {
+        "0": 2,
+        "2": 30,
+        "4": 32
+      },
+      "strictly_gt_one_eighth": true
+    },
+    {
+      "bias_exact": "71/512",
+      "formula_exact": "71/512",
+      "matches_closed_form": true,
+      "n": 7,
+      "slice_rank_histogram": {
+        "0": 1,
+        "2": 63,
+        "6": 64
+      },
+      "strictly_gt_one_eighth": true
+    },
+    {
+      "bias_exact": "71/512",
+      "formula_exact": "71/512",
+      "matches_closed_form": true,
+      "n": 8,
+      "slice_rank_histogram": {
+        "0": 2,
+        "2": 126,
+        "6": 128
+      },
+      "strictly_gt_one_eighth": true
+    }
+  ],
+  "theorem_tag": "Theorem 1 (K_n^(3) over F_2 Exact Bias & Histogram n=3..8)"
+}

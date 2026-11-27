@@ -1,0 +1,65 @@
+{
+  "rows": [
+    {
+      "brute_force_bias": "7/8",
+      "closed_form_bias": "7/8",
+      "d": 1,
+      "exact_match": true,
+      "p": 2,
+      "partition_rank": 1,
+      "slice_rank_exact": 1,
+      "strictly_gt_1_over_p": true
+    },
+    {
+      "brute_force_bias": "23/32",
+      "closed_form_bias": "23/32",
+      "d": 2,
+      "exact_match": true,
+      "p": 2,
+      "partition_rank": 1,
+      "slice_rank_exact": 2,
+      "strictly_gt_1_over_p": true
+    },
+    {
+      "brute_force_bias": "79/128",
+      "closed_form_bias": "79/128",
+      "d": 3,
+      "exact_match": true,
+      "p": 2,
+      "partition_rank": 1,
+      "slice_rank_exact": 3,
+      "strictly_gt_1_over_p": true
+    },
+    {
+      "brute_force_bias": "287/512",
+      "closed_form_bias": "287/512",
+      "d": 4,
+      "exact_match": true,
+      "p": 2,
+      "partition_rank": 1,
+      "slice_rank_exact": 4,
+      "strictly_gt_1_over_p": true
+    },
+    {
+      "brute_force_bias": "19/27",
+      "closed_form_bias": "19/27",
+      "d": 1,
+      "exact_match": true,
+      "p": 3,
+      "partition_rank": 1,
+      "slice_rank_exact": 1,
+      "strictly_gt_1_over_p": true
+    },
+    {
+      "brute_force_bias": "115/243",
+      "closed_form_bias": "115/243",
+      "d": 2,
+      "exact_match": true,
+      "p": 3,
+      "partition_rank": 1,
+      "slice_rank_exact": 2,
+      "strictly_gt_1_over_p": true
+    }
+  ],
+  "theorem_tag": "Theorem 3 (4-Tensor T_d^(4) Brute-Force vs Closed-Form Bias)"
+}

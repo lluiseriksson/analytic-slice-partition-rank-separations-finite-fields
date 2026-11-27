@@ -1,0 +1,97 @@
+{
+  "forms": [
+    {
+      "bias_exact": "11/32",
+      "histogram": {
+        "0": 1,
+        "2": 7
+      },
+      "n": 3,
+      "name": "n3_det3",
+      "triples": [
+        [
+          0,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "bias_exact": "23/128",
+      "histogram": {
+        "0": 1,
+        "2": 15,
+        "4": 16
+      },
+      "n": 5,
+      "name": "n5_sum_two",
+      "triples": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "bias_exact": "121/1024",
+      "histogram": {
+        "0": 1,
+        "2": 14,
+        "4": 49
+      },
+      "n": 6,
+      "name": "n6_two_disjoint",
+      "triples": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "bias_exact": "23/128",
+      "histogram": {
+        "0": 2,
+        "2": 30,
+        "4": 32
+      },
+      "n": 6,
+      "name": "n6_generic_three",
+      "triples": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          5
+        ]
+      ]
+    }
+  ],
+  "theorem_tag": "Theorem 2 (Alternating 3-Form Atlas Lambda^3(F_2^n) n=3,5,6)"
+}

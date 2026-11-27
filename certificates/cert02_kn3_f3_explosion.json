@@ -1,0 +1,50 @@
+{
+  "rows": [
+    {
+      "ar_exceeds_3": false,
+      "bias_exact": "89/729",
+      "n": 3,
+      "slice_rank_histogram": {
+        "0": 1,
+        "2": 18,
+        "3": 8
+      }
+    },
+    {
+      "ar_exceeds_3": false,
+      "bias_exact": "127/2187",
+      "n": 4,
+      "slice_rank_histogram": {
+        "0": 1,
+        "2": 20,
+        "3": 30,
+        "4": 30
+      }
+    },
+    {
+      "ar_exceeds_3": false,
+      "bias_exact": "127/2187",
+      "n": 5,
+      "slice_rank_histogram": {
+        "0": 3,
+        "2": 60,
+        "3": 90,
+        "4": 90
+      }
+    },
+    {
+      "ar_exceeds_3": true,
+      "bias_exact": "8821/531441",
+      "n": 6,
+      "slice_rank_histogram": {
+        "0": 1,
+        "2": 42,
+        "3": 70,
+        "4": 210,
+        "5": 252,
+        "6": 154
+      }
+    }
+  ],
+  "theorem_tag": "Theorem 1 (K_n^(3) over F_3 Exact Bias Explosion n=3..6)"
+}

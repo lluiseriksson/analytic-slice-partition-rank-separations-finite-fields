@@ -1,0 +1,104 @@
+{
+  "paper_id": "paper125-analytic-slice-partition-rank-separations-finite-fields",
+  "author": "Lluis Eriksson",
+  "certificate_count": 16,
+  "zero_float_policy": "pure int and fractions.Fraction only",
+  "certificates": [
+    {
+      "file": "cert01_kn3_f2_exact_atlas.json",
+      "sha256": "f968e5b0b96ae4e8e15f7a8a10845cd109687c3c4756dec2d723f61971597707",
+      "bytes": 1573,
+      "theorem_tag": "Theorem 1 (K_n^(3) over F_2 Exact Bias & Histogram n=3..8)"
+    },
+    {
+      "file": "cert02_kn3_f3_explosion.json",
+      "sha256": "7976026ceffdcba29b193642d28cbd139ffc5c9a3c8fa96bd5badc28a93a4cc4",
+      "bytes": 891,
+      "theorem_tag": "Theorem 1 (K_n^(3) over F_3 Exact Bias Explosion n=3..6)"
+    },
+    {
+      "file": "cert03_kn3_f5_confirmation.json",
+      "sha256": "1d33f24bae1ae91e5d967767edfe2264d9336308a06c7447bfd4f8764cdcfdc8",
+      "bytes": 402,
+      "theorem_tag": "Theorem 1 (K_n^(3) over F_5 Exact Bias n=3,4)"
+    },
+    {
+      "file": "cert04_det3_universal_primes.json",
+      "sha256": "7b56f206de20041a192162d1881f80299125540c1e65a1237b9305feaba44cba",
+      "bytes": 841,
+      "theorem_tag": "Theorem 2 (det_3 Exact Universal Bias p=2,3,5,7)"
+    },
+    {
+      "file": "cert05_m2_exhaustive_primes.json",
+      "sha256": "5cc0ed59e0b96b8416bc028d3caaac858b3ddb82a3c298e70505e294759d188c",
+      "bytes": 704,
+      "theorem_tag": "Theorem 2 (M_2 Exhaustive Exact Bias p=2,3,5)"
+    },
+    {
+      "file": "cert06_mn_qbinomial_atlas.json",
+      "sha256": "12f3ee77d8504dc69c4397d46d716f5044d4b327f2b716de901b76e5da9a92d3",
+      "bytes": 3185,
+      "theorem_tag": "Theorem 2 (General M_n Exact q-Binomial Bias & Finite-Field Deficit)"
+    },
+    {
+      "file": "cert07_alternating_3forms_n3_to_n6.json",
+      "sha256": "c50db8f64fd068dca468dd14d32037fde79b9f963685fd291234878c5d92f580",
+      "bytes": 1383,
+      "theorem_tag": "Theorem 2 (Alternating 3-Form Atlas Lambda^3(F_2^n) n=3,5,6)"
+    },
+    {
+      "file": "cert08_g2_fano_3form_n7.json",
+      "sha256": "9074324b5e20f16b98be078400832fb02bcc4a6ee51bbd3633093e7cd4cfcdf4",
+      "bytes": 487,
+      "theorem_tag": "Theorem 2 (G_2 Fano-Plane Alternating 3-Form in Lambda^3(F_2^7))"
+    },
+    {
+      "file": "cert09_rank2_free_maximal_3form_n7.json",
+      "sha256": "926a3d34426fe7cccb7d02f00aed043485e03e755c76e71c9f337e6c9593962c",
+      "bytes": 483,
+      "theorem_tag": "Theorem 2 (Rank-2-Free Maximal Alternating 3-Form in Lambda^3(F_2^7))"
+    },
+    {
+      "file": "cert10_cyclic_group_tensors_f2.json",
+      "sha256": "88dde193d430c3c284d2d9db7185757ead67c0018da34784ecc720dbdba23012",
+      "bytes": 954,
+      "theorem_tag": "Theorem 2 (Cyclic Group Multiplication Tensors C_3..C_7 over F_2)"
+    },
+    {
+      "file": "cert11_4tensor_bruteforce_vs_closed_form.json",
+      "sha256": "da73554042784e280409a312b283dd4e97ce9650d7b5669e443ecd14bd6ea430",
+      "bytes": 1480,
+      "theorem_tag": "Theorem 3 (4-Tensor T_d^(4) Brute-Force vs Closed-Form Bias)"
+    },
+    {
+      "file": "cert12_2m_tensor_unbounded_separations.json",
+      "sha256": "288ab1bfa92b84145a21e92d3b2598eb4182117ac8f25fe4078522cfa8300cfa",
+      "bytes": 5257,
+      "theorem_tag": "Theorem 3 (General 2m-Tensor Exact Bias & Unbounded ar < pr = 1 < sr = d)"
+    },
+    {
+      "file": "cert13_4tensor_flattening_rank_certificates.json",
+      "sha256": "ce2ed832ba3b40b8720dd28a82d88f14647973d66b34c79ed3c73ccb524b08d8",
+      "bytes": 799,
+      "theorem_tag": "Theorem 3 (Flattening Rank I_{d^2} Certificate for sr(T_d^(4)) = d)"
+    },
+    {
+      "file": "cert14_det3_cross_product_sr3_obstruction.json",
+      "sha256": "53d407fbabf2b508546b12464cb0a664e92b101784b5fea10dc77441ce76c731",
+      "bytes": 382,
+      "theorem_tag": "Theorem 1 & 2 (Exhaustive Hyperplane Cross-Product Proof of sr(det_3)=3)"
+    },
+    {
+      "file": "cert15_kn3_universal_Z_identity.json",
+      "sha256": "e60c6e044298413e51c352e209f29d94db400dbad5ab63b00805b1ea776dd5b2",
+      "bytes": 683,
+      "theorem_tag": "Theorem 1 (Universal Z-Identity for K_n^(3) n=3..8)"
+    },
+    {
+      "file": "cert16_separation_ratios_summary.json",
+      "sha256": "a42258113d829fcef0f24c8898dfac69210861a86bbe52fcd764e88f21422699",
+      "bytes": 1098,
+      "theorem_tag": "Theorems 1-3 (Master Exact Bias & Rank Hierarchy Summary)"
+    }
+  ]
+}

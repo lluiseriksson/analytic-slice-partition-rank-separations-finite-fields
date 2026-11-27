@@ -1,0 +1,24 @@
+{
+  "rows": [
+    {
+      "bias_exact": "489/15625",
+      "n": 3,
+      "slice_rank_histogram": {
+        "0": 1,
+        "2": 60,
+        "3": 64
+      }
+    },
+    {
+      "bias_exact": "589/78125",
+      "n": 4,
+      "slice_rank_histogram": {
+        "0": 1,
+        "2": 40,
+        "3": 184,
+        "4": 400
+      }
+    }
+  ],
+  "theorem_tag": "Theorem 1 (K_n^(3) over F_5 Exact Bias n=3,4)"
+}

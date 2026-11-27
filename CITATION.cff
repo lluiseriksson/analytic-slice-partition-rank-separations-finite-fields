@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you cite this work, please use the metadata below."
+title: "Exact Analytic, Geometric, Partition, and Slice Rank Separations over Finite Fields"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+date-released: "2026-11-27"
+version: "1.0.0"
+license: "MIT"
+repository-code: "https://github.com/lluiseriksson/analytic-slice-partition-rank-separations-finite-fields"
+keywords:
+  - analytic rank
+  - slice rank
+  - partition rank
+  - geometric rank
+  - finite fields
+  - alternating 3-forms
+  - Lean 4 formal verification

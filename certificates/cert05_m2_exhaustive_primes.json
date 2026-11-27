@@ -1,0 +1,38 @@
+{
+  "rows": [
+    {
+      "bias_exact": "29/128",
+      "formula_exact": "29/128",
+      "histogram": {
+        "0": 1,
+        "2": 9,
+        "4": 6
+      },
+      "p": 2,
+      "strictly_below_gr_3": true
+    },
+    {
+      "bias_exact": "139/2187",
+      "formula_exact": "139/2187",
+      "histogram": {
+        "0": 1,
+        "2": 32,
+        "4": 48
+      },
+      "p": 3,
+      "strictly_below_gr_3": true
+    },
+    {
+      "bias_exact": "941/78125",
+      "formula_exact": "941/78125",
+      "histogram": {
+        "0": 1,
+        "2": 144,
+        "4": 480
+      },
+      "p": 5,
+      "strictly_below_gr_3": true
+    }
+  ],
+  "theorem_tag": "Theorem 2 (M_2 Exhaustive Exact Bias p=2,3,5)"
+}
